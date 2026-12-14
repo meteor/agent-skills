@@ -110,6 +110,7 @@ export async function install(ctx, paths, bindings, save) {
   const sources = new Map(ctx.npm.map(({ name, dir, specEnv }) => [name, { dir, specEnv }]));
   for (const path of paths) {
     const dir = realpathSync(path);
+    check(!/["%!\r\n^&|<>]/.test(dir), `Unsafe npm package directory path: ${dir}`);
     const { name } = json(join(dir, "package.json"));
     check(/^(?:@[\w.-]+\/)?[\w-][\w.-]*$/.test(name ?? "") && name !== "__proto__", `Invalid npm name: ${name}`);
     if (!sources.has(name)) sources.set(name, { dir });
