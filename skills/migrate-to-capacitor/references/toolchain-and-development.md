@@ -1,4 +1,4 @@
-# Toolchain and development
+# Cordova toolchain and development
 
 ## Resolve versions before installation
 

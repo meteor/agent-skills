@@ -1,4 +1,4 @@
-# Build and distribution
+# Cordova build and distribution
 
 ## Choose the native output and backend
 

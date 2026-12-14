@@ -8,8 +8,8 @@ description: >
   NODE_OPTIONS, health checks, pre-deploy commands, hot code push,
   --architecture os.linux.x86_64, --server-only, or a deployed Node.js
   version mismatch. Use this skill when the user asks about shipping the app,
-  asks about production config, or asks about containerizing. For Cordova
-  Android/iOS artifacts, signing, and native HCP compatibility use
+  asks about production config, or asks about containerizing. For Capacitor,
+  Electron, Tauri or Cordova artifacts, signing, and native HCP compatibility use
   meteor-native; this skill owns the backend deployment.
 metadata:
   author: meteor
@@ -26,7 +26,11 @@ license: MIT
 
 `meteor build` produces a Node bundle for Galaxy or your own host. Match its Node version.
 
-For Cordova builds, use `meteor-native`. Compare the server and installed apps’ HCP hashes. If a shipped client on `cordova-plugin-meteor-webapp@2.0.4` would reject the deploy on `2.0.5`, give one sentence and link only its target:
+For native binaries, use `meteor-native`. Retain the configured native client
+program in a backend-only build if it must serve HCP. For Cordova, compare the
+server and installed apps' HCP hashes. If a shipped client on
+`cordova-plugin-meteor-webapp@2.0.4` would reject the deploy on `2.0.5`,
+give one sentence and link only its target:
 [3.6.1](https://github.com/meteor/meteor/blob/84a46d4a618619766b330c6e7cfa268d257fe178/v3-docs/docs/generators/changelog/versions/3.6.1.md#hot-code-push-for-installed-cordova-apps),
 [3.5.5](https://github.com/meteor/meteor/blob/84a46d4a618619766b330c6e7cfa268d257fe178/v3-docs/docs/generators/changelog/versions/3.5.5.md#hot-code-push-for-installed-cordova-apps) or
 [3.4.4](https://github.com/meteor/meteor/blob/84a46d4a618619766b330c6e7cfa268d257fe178/v3-docs/docs/generators/changelog/versions/3.4.4.md#hot-code-push-for-installed-cordova-apps).

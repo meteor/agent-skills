@@ -1,94 +1,92 @@
 ---
 name: meteor-native
 description: >
-  Use when building or maintaining Meteor 3 Android/iOS apps through Cordova.
-  Triggers on meteor add-platform, android-device, ios-device, mobile-config.js,
-  Cordova plugins, native signing or store artifacts, and mobile hot code push
-  compatibility before Meteor upgrades, including patch releases. Use this
-  skill when the task already concerns Meteor's Cordova app workflow.
-  Use meteor-debugging for unexplained cross-layer failures and
-  meteor-deployment for the backend. React Native/Expo, Capacitor, and
-  native Node.js addons are separate workflows.
+  Use when choosing, building, or maintaining a Meteor native app with
+  Capacitor on Android/iOS, Capacitor with Electron, Tauri on desktop or
+  mobile, or an existing Cordova app. Triggers on meteor add-platform,
+  meteor run electron, tauri-android, tauri-ios, capacitor.config,
+  @meteorjs/capacitor, @meteorjs/tauri, mobile-config.js, native plugins,
+  signing or store artifacts, WebView and Hot Code Push compatibility.
+  Use this skill when the user asks about a new native Meteor app or a
+  confirmed native problem. Route existing Cordova-to-Capacitor transitions
+  to migrate-to-capacitor and Meteor backend hosting to meteor-deployment.
+  React Native/Expo, standalone Electron, and native Node.js addons have
+  separate workflows.
 metadata:
   author: meteor
   kind: workflow
   meteor: ">=3.0"
   area: build
-  tagline: "Build and maintain Meteor 3 Cordova apps for Android and iOS, including plugins, native artifacts, and hot code push."
-  docs_synced_at: "2026-11-13"
+  tagline: "Build and maintain Meteor native apps with Capacitor, Electron, Tauri, or legacy Cordova."
+  docs_synced_at: "2026-12-14"
 license: MIT
 ---
 
 # Meteor native apps
 
-Turn the existing Meteor application into a reproducible Cordova build and
-verify the requested device or distribution behavior. Meteor manages the web
-bundle, Cordova project and platform versions; Android Studio and Xcode provide
-native debugging, signing and distribution tools.
+Package a Meteor web client in the selected native shell. The installed client
+connects to a separate Meteor backend over DDP. Keep the app's client, server
+and data model unless the native task requires a change.
 
 ## Choose the workflow
 
-1. Read `.meteor/release`, `.meteor/platforms`, `.meteor/cordova-plugins`,
-   `.meteor/versions`, `package.json`, and `mobile-config.js` when present.
-   Record host OS, target device/platform, installed native binary version,
-   and whether the task needs a development run, web update, or new binary.
-2. Match prerequisites to the selected Meteor release and resolved Cordova
-   platform. Meteor 3.5.2 uses `cordova-lib@13.0.0`,
-   `cordova-android@15.1.0`, and `cordova-ios@7.1.1`; earlier releases have
-   different pins. Do not select the newest standalone Cordova platform
-   merely because it is available.
-3. Choose the relevant reference below. Keep durable changes in the app's
-   platform/plugin declarations, configuration and assets; inspect generated
-   native output to verify what Meteor actually produced.
-4. Rebuild/reinstall when native plugins, platform versions, permissions or
-   native configuration change. HCP can update compatible web code/assets;
-   it cannot supply missing native code or change installed binary metadata.
-   Before a Meteor upgrade for an app with shipped Cordova binaries, read
-   [Hot code push](references/hot-code-push.md) and check the candidate against
-   the shipped binary. For a confirmed HCP mismatch, give one sentence on
-   the deployment impact. Use the release-specific link in that reference
-   only when the upgrade target and plugin change match. Expand the rollout
-   steps when the app needs them. If the shipped version is unknown, check it.
-5. Verify on the target emulator/device or inspect the requested artifact.
-   Record command, versions, endpoint and observable result. A successful web
-   build alone does not validate a native app or a signed store artifact.
+1. Inspect `.meteor/release`, `.meteor/packages`, `.meteor/platforms`,
+   `.meteor/versions`, the npm manifest and lockfile, provider configuration,
+   native project and any already distributed binary. Record the desired
+   platform, host toolchain and whether the result is a dev run, web update,
+   or new binary.
+2. Keep the requested provider. For a new app without a preference, compare
+   the required targets, plugin behavior, existing bridge code and toolchain.
+   Capacitor plus its Electron target can share a Capacitor plugin setup.
+   Tauri uses the OS webview, Rust and its own native plugin/capability model.
+   Check for a plugin implementation on each target before recommending reuse.
+3. Gate commands on the tool and packages that register the target. Meteor
+   3.6.3 does not ship these integrations. At this source check the new
+   providers are [checkout previews](references/preview-setup.md). Use a
+   matching checkout and npm companions, or verify a later release before
+   giving released-tool instructions. An npm install alone cannot register a
+   Meteor native provider. Legacy Cordova stays available on the supported
+   Meteor release the app already uses.
+4. Choose the provider reference below. Set the intended identity before
+   generating native projects, use a backend URL reachable from the target,
+   and preserve application-owned native source and lockfiles.
+5. Verify the target launches and completes a native action and a
+   DDP-backed action. A successful browser run, sync, or unsigned artifact
+   alone does not verify installed native behavior or distribution.
 
-| Task | Read |
+| Target or task | Read |
 |---|---|
-| Set up Android/iOS, add/remove platforms, run a device, choose WebView compatibility | [Toolchain and development](references/toolchain-and-development.md) |
-| Change app metadata/assets, native preferences, access rules, plugins, permissions or build overrides | [Configuration and plugins](references/configuration-and-plugins.md) |
-| Build Android artifacts or an iOS project, configure signing and prepare distribution | [Build and distribution](references/build-and-distribution.md) |
-| Check HCP before a Meteor upgrade, or repair compatibility, download or reload behavior | [Hot code push](references/hot-code-push.md) |
+| Capacitor mobile, `android`/`ios` with the `capacitor` package | [Capacitor mobile](references/capacitor-mobile.md) |
+| Capacitor desktop, `electron` or `capacitor:electron` | [Capacitor with Electron](references/capacitor-electron.md) |
+| Tauri desktop or mobile, `tauri-*` | [Tauri](references/tauri.md) |
+| Keep running, building or updating an installed Cordova app | [Legacy Cordova](references/cordova.md) |
+| Move an existing Cordova app to Capacitor | `migrate-to-capacitor`; the [migration guide](https://github.com/meteor/meteor/blob/035830b4b1635c97d545a0f51d6c1fdb93cc8be4/v3-docs/docs/about/native-stack/capacitor-mobile.md#migrate-from-cordova) is also usable without that skill |
 
-## Persistent state and runtime boundaries
+## Native runtime and update boundaries
 
-- `.meteor/local/cordova-build/` is generated by default. If
-  `METEOR_LOCAL_DIR` is set, resolve the actual local directory before opening
-  or clearing its `cordova-build` child. Do not erase the whole local state
-  or local Mongo database to repair a Cordova cache.
-- `mobile-config.js` is a build-time configuration file, not an application
-  module. `App.configurePlugin` supplies installation variables; it neither
-  installs a plugin nor runs its JavaScript API.
-- Call native plugin APIs from client code guarded by `Meteor.isCordova`,
-  inside `Meteor.startup` or after equivalent device readiness. Meteor's
-  Cordova startup waits for `deviceready`; browser/server code must retain a
-  suitable fallback. Startup does not grant OS permissions automatically.
-- A physical device's `localhost` is the device. Match `--mobile-server`
-  during development and `meteor build --server` for distribution to a
-  reachable endpoint. The embedded WebView's local content server is separate
-  from the Meteor backend and DDP connection.
+- `web.cordova` is a shared Meteor client architecture. `Meteor.isCordova`
+  can be true in Capacitor and Tauri. Use `Meteor.isCapacitor` or
+  `Meteor.isTauri` for provider-specific calls, and check the actual API
+  where a compatible Cordova plugin is retained. Keep browser fallbacks.
+- `--mobile-server` selects the backend for development; `meteor build
+  --server` selects the backend for a packaged client. Its WebView origin is
+  separate. Use the provider's emulator address or a reachable address for
+  hardware; a phone's `localhost` is the phone.
+- Hot Code Push (HCP) updates compatible bundled web assets. A live-reload
+  development session or a DDP notification does not validate HCP. Test a
+  changed client bundle, update activation, cold relaunch and DDP recovery on
+  the target. Rebuild and distribute a binary for native plugins, permissions
+  or changes to the native compatibility contract. Keep validation enabled.
+- `--server-only` skips native packaging; retain the configured native target
+  and client program if the hosted backend must serve HCP. Use
+  `meteor-deployment` for server hosting. Use `meteor-debugging` when it is
+  unclear whether the failure is native, browser, server, or transport.
 
-## Neighboring workflows
-
-| Request | Owner |
+| Neighboring request | Owner |
 |---|---|
-| Unknown crash, stuck data, or failure not yet isolated to native behavior | `meteor-debugging`, then return with the confirmed native boundary |
-| Host the backend, configure Galaxy/Docker, deploy server changes, preserve the HCP client bundle | `meteor-deployment` |
-| Rspack/SWC/module graph or a native npm addon such as `sharp` | `meteor-modern-build-stack` or `migrate-to-rspack` |
-| OAuth provider/login behavior | `meteor-accounts`; use this skill for required Cordova plugin or native configuration |
-| Explicit React Native/Expo or Capacitor app | Keep the chosen stack; this skill does not implement those integrations |
+| Rspack/SWC/module graph or a native Node.js addon such as `sharp` | `meteor-modern-build-stack` or `migrate-to-rspack` |
+| OAuth provider/login behavior | `meteor-accounts` for authentication, this skill for native callback or plugin configuration |
+| Expo/React Native or standalone Capacitor, Electron, or Tauri without Meteor's build integration | Keep that workflow; consuming a Meteor backend does not require adding a Meteor native provider |
 
-## Acceptance
-
-Use [evaluation cases](references/eval-cases.md) to check native decisions,
-earlier-release behavior, and neighboring-skill routing.
+See [evaluation cases](references/eval-cases.md) for target selection,
+preview setup, update behavior and neighboring workflows.

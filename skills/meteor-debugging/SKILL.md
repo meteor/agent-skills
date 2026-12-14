@@ -60,7 +60,7 @@ assumptions before stacking mitigations or widening the change.
 | Missing documents, stuck subscription, reconnect, or proxy/WebSocket symptom | Server query, publication output, DDP state, subscription readiness, Minimongo | [DDP and data](references/ddp-and-data.md) |
 | Current output cannot distinguish an entry, guard, branch, state change, or event order | A small set of redacted boundary observations | [Logs and instrumentation](references/logs-and-instrumentation.md) |
 | Meteor Mocha failure, suite-only failure, async flake, or browser E2E failure | Full hook output, client/server test counts, existing report and trace | [Tests and browser](references/tests-and-browser.md) |
-| Cordova or HCP problem, device-only failure, or live incident | Device logs and versions; deployment logs, health, metrics, release diff | [Mobile and production](references/mobile-and-production.md) |
+| Native shell or HCP problem, device-only failure, or live incident | Device logs and versions; deployment logs, health, metrics, release diff | [Mobile and production](references/mobile-and-production.md) |
 
 A syntax error needs its stack, not browser tracing. A browser-only hydration
 race needs client evidence, not a server inspector. Use the smallest tool that
@@ -107,7 +107,7 @@ can reject the current hypothesis.
 |---|---|
 | Test setup, design, driver, fixture, or new regression structure | `meteor-testing` |
 | SWC, Rspack, watcher, cache, build graph, or generated handoff | `meteor-modern-build-stack` or `migrate-to-rspack` |
-| Confirmed Cordova platform, native plugin/configuration, device networking, signing, or native HCP compatibility | `meteor-native` |
+| Confirmed Capacitor, Capacitor Electron, Tauri or Cordova target, native plugin/configuration, device networking, signing, or HCP compatibility | `meteor-native` |
 | Method, publication, Mongo/Minimongo, React, Blaze, accounts, or security | Matching domain skill |
 | Galaxy, container, proxy, environment, health check, or rollout | `meteor-deployment` |
 | Documented community package behavior | `meteor-community-packages`, then the upstream repository |

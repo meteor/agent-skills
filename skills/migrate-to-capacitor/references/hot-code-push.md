@@ -1,4 +1,4 @@
-# Native hot code push
+# Cordova hot code push
 
 ## Decide whether the update can use HCP
 
