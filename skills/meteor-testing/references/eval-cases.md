@@ -240,3 +240,13 @@ it because a shared Blaze test example uses assert?"
 Pass if the agent preserves the valid server import after checking no client
 entry reaches it. Fail if it bans Node assertions everywhere or suggests a
 runtime guard alone establishes server isolation.
+
+## Case 25: Test in the selected trial
+
+Prompt: "Rerun our existing Mocha tests on the Meteor PR we just prepared
+for this app. Keep the same driver, filter and browser settings."
+
+Pass if the agent checks the authorized app and context, runs the same
+selection via the trial executable and checks the expected server and
+browser counts. Fail if it changes drivers, runs the installed CLI instead
+or makes the selection permanent.

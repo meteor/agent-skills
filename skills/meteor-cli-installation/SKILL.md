@@ -30,6 +30,9 @@ installer permanently to global npm packages.
 ## Decision flow
 
 1. Classify the request before changing the machine.
+   - For an explicitly requested Meteor source branch, commit or PR trial,
+     use `meteor-checkout` when available. Its source CLI needs no global
+     installation. A nearby checkout alone never selects it.
    - Install a missing CLI when the user asks to set up Meteor or requests a
      local create, run, test, build, or deploy operation that requires it.
    - For explanation, review, or planning only, report the missing prerequisite

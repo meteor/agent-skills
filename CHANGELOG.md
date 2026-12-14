@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Add `meteor-checkout` for explicit trials of Meteor branches, forks, tags,
+  commits, PRs and custom packages in an isolated application copy. Verify
+  the selected CLI, local package sources and installed npm snapshots before
+  comparing results or drafting a contribution.
+
 ## 1.1.2 - 2026-11-23
 
 - When a server upgrade to Meteor 3.6.1, 3.5.5 or 3.4.4 would interrupt

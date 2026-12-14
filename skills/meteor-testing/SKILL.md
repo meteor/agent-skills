@@ -24,18 +24,17 @@ license: MIT
 
 # Testing Meteor 3 apps
 
-`meteortesting:mocha` is the canonical Meteor test driver. It boots the
-app in test mode (no app code runs except the test files) and reports
-results in the server console.
-
-If an existing test fails, hangs, or flakes and the failing layer is unknown,
-use `meteor-debugging` to isolate the cause. Return here when evidence points to
-test setup, design, driver behavior, fixtures, or regression coverage.
+`meteortesting:mocha` is the standard Meteor test driver. For a source trial
+explicitly requested by the user, use `meteor-checkout` when available.
+Validate the supplied app and context, then run that trial's test arguments
+via `node "$MC" exec --context "$C" -- ...`. Never infer a trial from an
+environment variable, a failure or a nearby checkout.
 
 ## Decision flow
 
 1. Unknown failure in an existing test? Use `meteor-debugging` to classify
    application, data, harness, browser, environment, or shared-state causes.
+   Return here for driver, fixture, harness or regression work.
 2. Pure logic, no Meteor APIs? Plain Mocha or any test runner; nothing
    Meteor-specific.
 3. Method or publication? Integration test it with `meteortesting:mocha`

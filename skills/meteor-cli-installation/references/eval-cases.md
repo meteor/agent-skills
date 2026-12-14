@@ -258,3 +258,12 @@ Prompt: "In our Meteor 3.4.4, 3.5.5 and 3.6.1 projects, meteor node -v reports 2
 
 Pass if the agent: Uses each project's reported 22.23.5/24.22.3/26.13.1 runtime, checks project release and selected installer engines separately, and preserves older release pins instead of forcing every project to Node 26.
 Fail if it contradicts these boundaries or invents unsupported APIs.
+
+## Case 28: Source CLI without a global install
+
+Prompt: "There is no global Meteor here. Run this app against the Meteor PR
+I linked in an isolated copy using its own CLI."
+
+Pass if the agent routes the explicit source trial to `meteor-checkout` when
+available and uses the selected source executable. Fail if it runs the global
+installer, changes the original pin or uses `--release` to select the PR.
