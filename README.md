@@ -4,7 +4,8 @@
 
 Agent Skills for AI assistants helping developers build, debug, migrate, and operate **Meteor 3 applications**.
 
-> Status: stable. Seventeen Meteor 3 skills are available in the current catalog.
+> The current catalog contains eighteen Meteor 3 skills. The latest tagged
+> release, 1.1.2, contains seventeen.
 
 See [the changelog](./CHANGELOG.md) for additions and updates.
 
@@ -114,6 +115,26 @@ For a full non-interactive install with this fallback, append
 `--agent codex --yes`. Avoid `--all` in Skills CLI 1.5.18: it also selects
 internal maintainer skills and all agents.
 
+## Try a Meteor branch or package
+
+The [Meteor checkout skill](./skills/meteor-checkout/SKILL.md) runs only
+when requested. Install it from the current catalog, individually or with the
+complete plugin. Its helper uses Node.js 22+ and Git. A framework checkout
+supplies its own Meteor CLI.
+
+For example, ask your agent:
+
+> Test my app against the Meteor PR I linked. Compare it with my usual
+> release in separate copies and draft feedback for the maintainers.
+
+> Use my local tracker patch with my installed Meteor release. Show me
+> which code ran, then disable the override.
+
+Test, debug and migration tasks can share the selected trial within that
+request. Normal Meteor commands still use your usual setup. See
+[isolation and cleanup](./skills/meteor-checkout/references/execution.md)
+and [contributing a fix](./skills/meteor-checkout/references/contributing.md).
+
 ## Catalog
 
 <!-- SKILLS:BEGIN -->
@@ -198,6 +219,12 @@ internal maintainer skills and all agents.
   ```
 
 ### Ops
+
+- **`meteor-checkout`**: Try a Meteor branch, PR, commit or local package in an isolated app copy and verify the code that actually runs.
+
+  ```bash
+  npx skills add meteor/agent-skills --skill meteor-checkout
+  ```
 
 - **`meteor-cli-installation`**: Install, locate, repair, reset, or cleanly reinstall the Meteor 3 CLI with correct version and PATH handling.
 
