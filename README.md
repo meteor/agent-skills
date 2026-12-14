@@ -4,7 +4,7 @@
 
 Agent Skills for AI assistants helping developers build, debug, migrate, and operate **Meteor 3 applications**.
 
-> Status: stable. Seventeen Meteor 3 skills are available in the current catalog.
+> Status: stable. Eighteen Meteor 3 skills are available in the current catalog. Native integration previews are marked in their guides.
 
 See [the changelog](./CHANGELOG.md) for additions and updates.
 
@@ -139,7 +139,7 @@ internal maintainer skills and all agents.
   npx skills add meteor/agent-skills --skill meteor-modern-build-stack
   ```
 
-- **`meteor-native`**: Build and maintain Meteor 3 Cordova apps for Android and iOS, including plugins, native artifacts, and hot code push.
+- **`meteor-native`**: Build and maintain Meteor native apps with Capacitor, Electron, Tauri, or legacy Cordova.
 
   ```bash
   npx skills add meteor/agent-skills --skill meteor-native
@@ -184,6 +184,12 @@ internal maintainer skills and all agents.
   ```
 
 ### Migration
+
+- **`migrate-to-capacitor`**: Move a Meteor Cordova app to Capacitor while verifying plugin behavior, installed-app data, and signing continuity.
+
+  ```bash
+  npx skills add meteor/agent-skills --skill migrate-to-capacitor
+  ```
 
 - **`migrate-to-meteor-3`**: Migrate a Meteor 2.x app to 3.x (`callAsync`, async Mongo, Fibers removal, Blaze reactivity, Express 5, Atmosphere resolution).
 

@@ -1,4 +1,4 @@
-# Configuration and plugins
+# Cordova configuration and plugins
 
 ## Keep configuration in application sources
 

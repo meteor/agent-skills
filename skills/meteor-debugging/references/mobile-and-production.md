@@ -1,11 +1,17 @@
 # Mobile and production
 
-Read this reference for Cordova or HCP failures, device-only symptoms, and
+Read this reference for native shell or HCP failures, device-only symptoms, and
 production incidents where debugging actions need stronger safety boundaries.
 
 ## Mobile and HCP
 
-For an Android build failure after upgrading to Meteor 3.5.2, check the native
+Identify the selected provider and target from the app's package and platform
+configuration before inspecting native prerequisites, logs or update URLs.
+`web.cordova` and `Meteor.isCordova` do not identify the provider when
+Capacitor or Tauri is installed. Use `meteor-native` for the provider's
+build, WebView and HCP checks.
+
+For a Cordova Android build failure after upgrading to Meteor 3.5.2, check the native
 toolchain before investigating HCP. This release uses Cordova CLI 13 and
 `cordova-android@15.1.0`, requiring Android SDK Platform 36 and Build Tools
 36.0.0:
@@ -22,8 +28,9 @@ and distributed native app, not just an HCP update.
 Collect evidence at each stage:
 
 1. The server produced the expected client version.
-2. The device connected to the intended `--mobile-server` or production
-   `ROOT_URL`.
+2. The native app connected to its intended backend: `--mobile-server` for
+   development or the URL packaged via `meteor build --server`. Verify that
+   the deployed `ROOT_URL` and any separate DDP override match that setup.
 3. The client received a changed version hash.
 4. The bundle and assets downloaded.
 5. Compatibility checks accepted the update.
@@ -31,8 +38,8 @@ Collect evidence at each stage:
 
 Use the browser console for a local WebView or remote device debugging to read
 client logs. When the failure crosses into native networking, storage,
-permissions, plugins, signing, or the embedded WebView, reproduce with Android
-Studio or Xcode and continue the confirmed native repair with `meteor-native`.
+permissions, plugins, signing, or the embedded WebView, collect logs with
+the target's native tooling and continue the confirmed repair with `meteor-native`.
 
 Native platform, plugin, and configuration changes are not delivered through
 HCP. For a Meteor upgrade, compare the native pins and generated configuration;
