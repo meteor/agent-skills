@@ -21,7 +21,7 @@ metadata:
   area: migration
   tagline: "Migrate an existing Meteor 3 app to the Rspack bundler integration (`mainModule`, replacing legacy build plugins with loaders)."
   bundle: ["migration"]
-  docs_synced_at: "2026-11-13"
+  docs_synced_at: "2026-12-30"
 license: MIT
 ---
 
@@ -48,6 +48,13 @@ Inspect `.meteor/versions`, `package.json`, and the lockfile: Atmosphere,
 Meteor npm integration and Rspack core versions are independent. With automatic
 installs enabled, startup aligns dependencies; review and commit the changes.
 `meteor update --npm` is an alternative. Keep the release pairing.
+
+For the 3.4.7-beta.0, 3.5.8-beta.0 and 3.6.5-beta.0 patches, check
+`meteor npm ls @meteorjs/rspack` against the target release notes first.
+Keep Rspack 1 on the backports. An excluded import can build and then fail
+at runtime. Keep `server/` and root `private/` out of browser code and
+`client/` out of server code. Move shared logic to `imports/shared/` and
+test development and production. Review earlier browser bundles for secrets.
 
 Already using Rspack? For the Meteor 3.6 upgrade, follow
 [Rspack 1 to 2](references/rspack-2-upgrade.md) and its toolchain checks.

@@ -4,19 +4,23 @@
 
 Agent Skills for AI assistants helping developers build, debug, migrate, and operate **Meteor 3 applications**.
 
-> Status: stable. Seventeen Meteor 3 skills are available in the current catalog.
+> [1.1.3-beta.0](https://github.com/meteor/agent-skills/releases/tag/v1.1.3-beta.0) covers the Meteor 3.6.5, 3.5.8 and 3.4.7 patch betas. [1.1.2](https://github.com/meteor/agent-skills/releases/tag/v1.1.2) remains stable.
 
 See [the changelog](./CHANGELOG.md) for additions and updates.
 
-[Version 1.1.2](https://github.com/meteor/agent-skills/releases/tag/v1.1.2)
-helps teams deploying Meteor 3.6.1, 3.5.5 or 3.4.4 keep Hot Code Push working
-for installed Cordova apps during a store rollout. See the [release verification](./docs/releases/v1.1.2.md).
+To try the beta in a test branch, run the installer with Node.js 22.20.0 or later.
+
+```bash
+npx skills add 'meteor/agent-skills#v1.1.3-beta.0'
+```
+
+Restart your agent and ask which breaking changes apply to your Meteor release
+and locked packages. See [verified installs and limitations](./docs/releases/v1.1.3-beta.0.md).
 
 ## Install
 
-The GitHub installation commands below require a public repository. Maintainers
-can test the working tree while it remains private by following
-[`RELEASING.md`](./RELEASING.md#test-the-plugin-locally).
+The examples below use the default branch or the stable tag. For the patch
+beta, replace `v1.1.2` in a pinned command with `v1.1.3-beta.0`.
 
 ### Codex
 
@@ -343,9 +347,8 @@ You can also enter `/plugins` in an interactive Codex session to inspect and
 manage plugins. See the
 [official OpenAI plugin documentation](https://developers.openai.com/codex/plugins).
 
-To update an existing marketplace pinned to an earlier tag, change the
-marketplace pin and install the new version. With Codex 0.170.0, use these commands to replace
-the old marketplace registration and install the new version:
+To update a marketplace pinned to an earlier tag, replace the registration
+and install the new version with these commands.
 
 ```bash
 codex plugin marketplace remove meteor
@@ -353,7 +356,7 @@ codex plugin marketplace add meteor/agent-skills --ref v1.1.2
 codex plugin add meteor@meteor
 ```
 
-This path was tested from stable 1.1.1 to 1.1.2 without removing the plugin first.
+Codex 0.180.0 also upgraded from 1.1.2 to the beta with the beta tag in the add command.
 Restart Codex after the update.
 
 Remove the Meteor plugin:
@@ -377,17 +380,20 @@ claude plugin list
 claude plugin marketplace list
 ```
 
-To update an existing marketplace pinned to an earlier tag:
+When updating a pinned marketplace in Claude Code 2.1.345, check
+`extraKnownMarketplaces.meteor.source.ref` first. If it pins an old tag for
+this repository, change it to the target tag in the same settings scope.
+Otherwise the marketplace command can reject the new source. For example,
+to move from 1.1.2 to the patch beta, set the ref to `v1.1.3-beta.0` and run
+these commands.
 
 ```bash
-claude plugin marketplace add meteor/agent-skills#v1.1.2
+claude plugin marketplace add meteor/agent-skills#v1.1.3-beta.0
 claude plugin update meteor@meteor
 ```
 
-This path was tested from stable 1.1.1 to 1.1.2. Use the same scope as the
-existing installation, for example `--scope local`
-on both commands for a local project installation. Restart Claude Code after
-the update.
+Use the same scope as the existing installation. For a local project, add
+`--scope local` to both commands. Restart Claude Code after the update.
 
 Remove the Meteor plugin:
 

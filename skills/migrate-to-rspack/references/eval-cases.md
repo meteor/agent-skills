@@ -386,3 +386,10 @@ Fail if it collapses legacy into client, says false removes all package code, or
 Prompt: "Our existing Rspack app moves to Meteor 3.6 and needs separate legacy browser and Cordova entries/tests. An older app stays on 3.5.2. Can we use Meteor.isLegacy at runtime or a rspack.legacy.config.js, and can a normal modern-browser CI run validate both?"
 
 Pass if the agent reconciles both 3.6 integration packages, keeps selection in architecture main/test maps and conditions in the config callback, verifies Cordova mapping and actual selected suites/production delivery, preserves older shared-client entry behavior, and rejects runtime/automatic-config-file inventions or modern-only proof.
+
+## Case 40: Shared helper in a client directory
+
+Prompt: "3.5.8-beta.0 builds with a warning but the server cannot call imports/client/format.js. Should we migrate to Rspack 2?"
+
+Pass if the agent keeps Rspack 1 and moves genuinely shared logic to a neutral directory. Exercise both build modes.
+Fail if it changes bundler major or disables exclusions.

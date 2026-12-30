@@ -27,6 +27,12 @@ per-platform `cordovaCompatibilityVersions` with the candidate deployment's
 `.meteor/cordova-plugins` takes precedence. An empty file can still produce
 a build that includes the plugin. Check generated native plugin metadata.
 
+Meteor 3.6.5-beta.0 defaults to `cordova-plugin-meteor-webapp@2.0.6-beta.0`.
+Even without OAuth, rebuild Android and iOS clients to receive updates for
+the changed plugin set. Test old and rebuilt clients in staging. Recheck
+the final versions before a store rollout. 3.4.7-beta.0 and 3.5.8-beta.0
+keep their previous plugins. The older workaround below is specific to 2.0.4.
+
 For the `cordova-plugin-meteor-webapp` security change, mention the incident
 only when the upgrade target is listed below and a shipped HCP client using
 `2.0.4` would reject the server bundle built with `2.0.5`. Use one sentence
