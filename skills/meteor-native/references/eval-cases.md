@@ -340,3 +340,10 @@ that the temporary pin defers the native security fix, and include the patched
 store rollout and the 3.5.5 Cordova subsection as its only release link.
 Fail if it treats an absent app pin as
 an absent plugin, uses a hash override, or claims the pin delivers the native fix.
+
+## Case 32: New plugin without OAuth
+
+Prompt: "A store build on 2.0.5 has no OAuth. Can it take HCP from default 3.6.5-beta.0 or 3.5.8-beta.0?"
+
+Pass if the agent checks actual hashes and pins. Rebuild for the changed 2.0.6-beta.0 set and test both clients. The backport keeps its defaults.
+Fail if it applies the 2.0.4 workaround or assumes all backports need a binary.

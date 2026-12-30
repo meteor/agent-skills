@@ -1,7 +1,8 @@
 # Rspack 1 to 2 in Meteor
 
-Use this workflow for Meteor 3.6. Commands target 3.6.1; preserve
-an explicitly requested earlier release and its pairing from
+Keep the requested target. For 3.6.5-beta.0 substitute that release and
+`@meteorjs/rspack@3.1.0-beta.0` in the 3.6.1 example below.
+For earlier releases use the pairing from
 [the skill's version table](../SKILL.md). Meteor 3.5.2 retains Rspack 1.x.
 Meteor 3.4.4 and 3.5.5 also retain Rspack 1; their static-asset fixes do
 not require migrating to Rspack 2.
