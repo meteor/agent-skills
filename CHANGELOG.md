@@ -1,11 +1,12 @@
 # Changelog
 
-## 1.1.3-beta.0 (candidate)
+## 1.1.3-beta.0 - 2026-12-30
 
 - Check Rspack imports, account recovery and OAuth redirects when testing
   Meteor 3.4.7-beta.0, 3.5.8-beta.0 or 3.6.5-beta.0.
 - Keep the backports on their own drivers. For 3.6.5, check the app and
   oplog servers, email dependencies and installed Cordova builds before rollout.
+- [Beta installation and verification](docs/releases/v1.1.3-beta.0.md)
 
 ## 1.1.2 - 2026-11-23
 
