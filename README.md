@@ -4,7 +4,7 @@
 
 Agent Skills for AI assistants helping developers build, debug, migrate, and operate **Meteor 3 applications**.
 
-> Status: stable. Seventeen Meteor 3 skills are available in the current catalog.
+> [1.1.3-beta.0 candidate](https://github.com/meteor/agent-skills/pull/52) for the Meteor 3.6.5, 3.5.8 and 3.4.7 patch betas. The latest published catalog is 1.1.2.
 
 See [the changelog](./CHANGELOG.md) for additions and updates.
 
